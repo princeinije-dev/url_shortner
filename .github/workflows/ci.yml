@@ -37,6 +37,7 @@ jobs:
     needs: validate
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Trigger Render deployment
         env:
@@ -47,7 +48,7 @@ jobs:
             exit 1
           fi
 
-          if curl --silent --fail --output /dev/null "$RENDER_DEPLOY_HOOK_URL"; then
+          if curl --silent --fail --connect-timeout 15 --max-time 60 --output /dev/null "$RENDER_DEPLOY_HOOK_URL"; then
             echo "Render accepted the deploy request."
           else
             echo "::error::The Render deploy hook request failed."
