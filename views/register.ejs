@@ -1,35 +1,75 @@
 
 <%- include("partials/head", { title }) %>
 
-<main class="auth-page">
-    <div class="auth-card">
-        <a href="/" class="logo">Linkly<span>.</span></a>
+<header class="auth-header">
+    <a href="/" class="logo" aria-label="Linkly home">
+        <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72"/><path d="M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72"/></svg>
+        </span>
+        <span>linkly<span class="logo-period">.</span></span>
+    </a>
+    <a class="auth-header-link" href="/">Back to home <span aria-hidden="true">↗</span></a>
+</header>
 
-        <h1>Create your account</h1>
-        <p>Start managing your links today.</p>
+<main class="auth-layout auth-layout-register">
+    <section class="auth-story">
+        <div class="auth-story-content">
+            <span class="eyebrow eyebrow-light">A LITTLE LESS LINK, A LOT MORE CLARITY</span>
+            <h1>Make room<br>for <span>better links.</span></h1>
+            <p>Create an account and bring your links, click counts, and everyday sharing into one calm workspace.</p>
+            <div class="auth-story-line" aria-hidden="true">
+                <span class="story-line-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></span>
+                <span>Quick to set up. Easy to come back to.</span>
+            </div>
+        </div>
+        <span class="auth-story-decoration" aria-hidden="true"></span>
+    </section>
 
-        <form id="registerForm">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" required>
+    <section class="auth-form-side">
+        <div class="auth-card">
+            <div class="auth-card-heading">
+                <span class="eyebrow">GET STARTED</span>
+                <h2>Create your account</h2>
+                <p>Your better link workflow starts here.</p>
+            </div>
 
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email" required>
+            <form id="registerForm" class="auth-form">
+                <div class="field-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="How should we call you?" autocomplete="username" required>
+                </div>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
 
-            <button type="submit" class="btn btn-primary">
-                Create account
-            </button>
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+                        <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
 
-            <p id="message"></p>
-        </form>
+                <div class="field-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-field">
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Enter your password again" autocomplete="new-password" required>
+                        <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password">Show</button>
+                    </div>
+                </div>
 
-        <p class="auth-footer">
-            Already registered?
-            <a href="/login">Login</a>
-        </p>
-    </div>
+                <button type="submit" class="btn btn-primary auth-submit">
+                    <span>Create account</span><span aria-hidden="true">→</span>
+                </button>
+                <p id="message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="auth-footer">Already have an account? <a href="/login">Sign in <span aria-hidden="true">→</span></a></p>
+            <p class="auth-privacy">By creating an account, you agree to use Linkly responsibly.</p>
+        </div>
+    </section>
 </main>
 
 <script src="/js/auth.js"></script>
